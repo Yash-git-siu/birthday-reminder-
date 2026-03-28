@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Krupaa 🎂💖</title>
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: 'Segoe UI', cursive;
+}
+
+/* Screens */
+.screen {
+    width: 100vw;
+    height: 100vh;
+    position: absolute;
+    top: 0;
+    left: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    transition: 0.6s;
+}
+
+.active {
+    left: 0;
+}
+
+/* Screen backgrounds */
+#s1 { background: linear-gradient(135deg, #ff9a9e, #fad0c4); }
+#s2 { background: linear-gradient(135deg, #a18cd1, #fbc2eb); }
+#s3 { background: linear-gradient(135deg, #fddb92, #d1fdff); }
+
+/* Card */
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 25px;
+    text-align: center;
+    width: 85%;
+    max-width: 320px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+h1 { color: #ff4081; }
+
+/* Countdown */
+.countdown {
+    font-size: 20px;
+    font-weight: bold;
+    color: #ff1744;
+}
+
+/* Swipe hint */
+.swipe {
+    position: absolute;
+    bottom: 20px;
+    font-size: 14px;
+    color: white;
+}
+
+/* Cake */
+.cake {
+    font-size: 80px;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.cut {
+    transform: scale(1.3) rotate(-10deg);
+}
+
+/* Balloons */
+.balloon {
+    position: absolute;
+    bottom: -100px;
+    width: 40px;
+    height: 50px;
+    border-radius: 50%;
+    animation: rise linear infinite;
+}
+@keyframes rise {
+    to { transform: translateY(-120vh); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SCREEN 1 -->
+<div class="screen active" id="s1">
+    <div class="card">
+        <h1>Hey Krupaa 💖</h1>
+        <h2>🎂 Countdown Begins 🎂</h2>
+        <div class="countdown" id="countdown"></div>
+        <p>Only few days left 🥺✨</p>
+    </div>
+    <div class="swipe">👉 Swipe</div>
+</div>
+
+<!-- SCREEN 2 -->
+<div class="screen" id="s2">
+    <div class="card">
+        <h1>💌 For You</h1>
+        <p>You make my world brighter 💖</p>
+        <p>I can't wait for your special day 🥰</p>
+    </div>
+    <div class="swipe">👉 Swipe</div>
+</div>
+
+<!-- SCREEN 3 -->
+<div class="screen" id="s3">
+    <div class="card">
+        <h1>🎂 Cut the Cake 🎂</h1>
+        <div class="cake" onclick="cutCake()">🎂</div>
+        <p>Tap the cake 👆</p>
+    </div>
+</div>
+
+<!-- Music -->
+<audio autoplay loop>
+<source src="https://www.bensound.com/bensound-music/bensound-love.mp3">
+</audio>
+
+<script>
+// Countdown
+const birthday = new Date("April 21, 2026 00:00:00").getTime();
+
+setInterval(() => {
+    const now = new Date().getTime();
+    const gap = birthday - now;
+
+    const d = Math.floor(gap/(1000*60*60*24));
+    const h = Math.floor((gap%(1000*60*60*24))/(1000*60*60));
+    const m = Math.floor((gap%(1000*60*60))/(1000*60));
+    const s = Math.floor((gap%(1000*60))/1000);
+
+    document.getElementById("countdown").innerHTML =
+        d+"d "+h+"h "+m+"m "+s+"s 💖";
+},1000);
+
+// Swipe logic
+let current = 0;
+const screens = document.querySelectorAll(".screen");
+
+document.addEventListener("click", () => {
+    screens[current].classList.remove("active");
+    current = (current + 1) % screens.length;
+    screens[current].classList.add("active");
+});
+
+// Cake cutting
+function cutCake() {
+    const cake = document.querySelector(".cake");
+    cake.classList.add("cut");
+
+    // Confetti
+    for(let i=0;i<40;i++){
+        const c = document.createElement("div");
+        c.style.position="absolute";
+        c.style.width="8px";
+        c.style.height="8px";
+        c.style.background="yellow";
+        c.style.top="50%";
+        c.style.left="50%";
+        c.style.transform=`translate(${Math.random()*400-200}px, ${Math.random()*400-200}px)`;
+        c.style.transition="1s";
+        document.body.appendChild(c);
+        setTimeout(()=>c.remove(),1000);
+    }
+
+    setTimeout(()=>{
+        alert("Happy Birthday in advance my love 💖🎂");
+    },500);
+}
+
+// Balloons
+setInterval(()=>{
+    const b=document.createElement("div");
+    b.classList.add("balloon");
+    b.style.background=["#ff4d6d","#3a86ff","#ffbe0b"][Math.floor(Math.random()*3)];
+    b.style.left=Math.random()*100+"vw";
+    b.style.animationDuration=(5+Math.random()*5)+"s";
+    document.body.appendChild(b);
+    setTimeout(()=>b.remove(),10000);
+},500);
+</script>
+
+</body>
+</html>
